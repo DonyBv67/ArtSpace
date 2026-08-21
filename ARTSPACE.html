@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARTSPACE — Cosmic Art</title>
+<style>
+:root{
+  --primary:#7c3aed;--primary2:#a78bfa;--bg:#08050f;--bg2:#0d0818;
+  --panel:#120b1d;--panel2:#1b102b;--border:#38205a;--text:#ede7f7;
+  --muted:#aaa0ba;--danger:#e05252;--ok:#a78bfa;--white:#f8f7ff;
+}
+*{box-sizing:border-box} body{margin:0;font-family:Segoe UI,Arial,sans-serif;color:var(--text);
+background:radial-gradient(circle at 10% 10%,#21103d 0,transparent 28%),radial-gradient(circle at 90% 20%,#24104a 0,transparent 25%),var(--bg);
+min-height:100vh} button,input,select{font:inherit} button{cursor:pointer}
+.hidden{display:none!important}
+#login{min-height:100vh;display:grid;place-items:center;padding:24px;background:
+radial-gradient(circle at 20% 20%,#4c1d95 0,transparent 25%),radial-gradient(circle at 80% 80%,#2563eb 0,transparent 22%),var(--bg)}
+.login-card{width:min(430px,100%);background:rgba(18,11,29,.94);border:1px solid var(--primary);
+border-radius:18px;padding:34px;box-shadow:0 20px 70px #0009;text-align:center}
+.logo{font-size:52px}.brand{font-size:30px;font-weight:800;letter-spacing:1px}.sub{color:var(--primary2);font-weight:700;font-size:12px}
+.login-panel{margin-top:24px;background:var(--panel2);border:1px solid var(--border);border-radius:14px;padding:22px;text-align:left}
+label{display:block;color:var(--muted);font-size:12px;font-weight:700;margin:12px 0 6px}
+input,select{width:100%;padding:11px 12px;border-radius:9px;border:1px solid var(--border);background:#0c0713;color:var(--text);outline:none}
+input:focus,select:focus{border-color:var(--primary2);box-shadow:0 0 0 3px #7c3aed22}
+.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--primary);color:#fff;font-weight:700}
+.btn:hover{filter:brightness(1.12)} .btn.secondary{background:#2b1b42}.btn.danger{background:var(--danger)}
+.btn.full{width:100%;margin-top:16px}.hint{font-size:12px;color:var(--muted);margin-top:16px}
+#app{display:none;min-height:100vh}.sidebar{position:fixed;left:0;top:0;bottom:0;width:240px;background:#07040c;border-right:1px solid var(--border);padding:0 14px;z-index:5}
+.side-top{height:5px;background:var(--primary);margin:0 -14px 18px}.side-logo{text-align:center;font-size:34px}.side-brand{text-align:center;font-size:22px;font-weight:800}.side-sub{text-align:center;color:var(--primary2);font-size:9px;font-weight:800;letter-spacing:1px;margin-bottom:20px}
+.userbox{background:#150d20;border:1px solid var(--border);border-radius:10px;padding:10px;display:flex;gap:10px;align-items:center;margin-bottom:18px}
+.avatar{font-size:22px}.userbox b{font-size:12px}.role{font-size:10px;color:var(--ok);font-weight:800}
+.menu-title{font-size:9px;color:#776c86;font-weight:800;margin:12px 6px}.nav button{width:100%;border:0;background:transparent;color:var(--text);text-align:left;padding:11px 12px;border-radius:9px;margin:2px 0}
+.nav button:hover,.nav button.active{background:#2a1642;color:#fff}.nav button span{display:inline-block;width:28px}
+.side-bottom{position:absolute;left:14px;right:14px;bottom:16px}.logout{width:100%}
+main{margin-left:240px;min-height:100vh;padding:28px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+h1{margin:0;font-size:25px} .small{color:var(--muted);font-size:12px}.actions{display:flex;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:rgba(18,11,29,.9);border:1px solid var(--border);border-radius:14px;padding:18px}
+.metric .icon{font-size:25px}.metric .value{font-size:25px;font-weight:800;margin-top:5px}.metric .label{margin:0;color:var(--muted);font-size:11px}
+.panel{background:rgba(18,11,29,.92);border:1px solid var(--border);border-radius:14px;padding:18px;margin-top:16px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.panel-head h2{font-size:16px;margin:0}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:11px 9px;border-bottom:1px solid #2a183f;text-align:left;white-space:nowrap}th{color:var(--muted);font-size:10px;text-transform:uppercase}tr:hover td{background:#1a1026}
+.badge{display:inline-block;padding:4px 7px;border-radius:99px;background:#2b1b42;color:var(--primary2);font-size:10px;font-weight:700}.badge.warn{color:#ffd166;background:#3a2b16}.badge.danger{color:#ff9a9a;background:#3a1717}
+.two{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.formgrid .wide{grid-column:1/-1}
+.search{max-width:280px}.empty{padding:35px;text-align:center;color:var(--muted)}
+.toast{position:fixed;right:20px;bottom:20px;background:#21103d;border:1px solid var(--primary);padding:12px 16px;border-radius:10px;box-shadow:0 10px 35px #0008;z-index:20}
+@media(max-width:900px){.sidebar{width:72px;padding:0 8px}.side-brand,.side-sub,.userbox div:not(.avatar),.menu-title{display:none}.side-logo{font-size:28px}.nav button{font-size:0;text-align:center}.nav button span{font-size:18px;width:auto}.side-bottom{left:8px;right:8px}main{margin-left:72px;padding:18px}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.two,.formgrid{grid-template-columns:1fr}.topbar{align-items:flex-start;gap:10px;flex-direction:column}}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <div class="login-card">
+    <div class="logo">🎨</div><div class="brand">ARTSPACE</div>
+    <div class="sub">COSMIC ART • GESTIÓN CREATIVA</div>
+    <div class="login-panel">
+      <label>Usuario</label><input id="loginUser" autocomplete="username" value="admin">
+      <label>Contraseña</label><input id="loginPass" type="password" autocomplete="current-password" value="admin123">
+      <button class="btn full" onclick="login()">Iniciar sesión</button>
+      <div class="hint">Usuario demo: <b>admin</b> / Contraseña: <b>admin123</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="app">
+  <aside class="sidebar">
+    <div class="side-top"></div><div class="side-logo">🎨</div><div class="side-brand">ARTSPACE</div>
+    <div class="side-sub">COSMIC ART</div>
+    <div class="userbox"><div class="avatar">👤</div><div><b id="userName">admin</b><div class="role">ADMIN</div></div></div>
+    <div class="menu-title">MENÚ PRINCIPAL</div>
+    <div class="nav">
+      <button data-page="dashboard" onclick="showPage('dashboard')"><span>📊</span>Panel principal</button>
+      <button data-page="ventas" onclick="showPage('ventas')"><span>🛒</span>Ventas</button>
+      <button data-page="inventario" onclick="showPage('inventario')"><span>🎨</span>Inventario</button>
+      <button data-page="compras" onclick="showPage('compras')"><span>🧾</span>Compras</button>
+      <button data-page="clientes" onclick="showPage('clientes')"><span>👥</span>Clientes</button>
+      <button data-page="proveedores" onclick="showPage('proveedores')"><span>🚚</span>Proveedores</button>
+      <button data-page="empleados" onclick="showPage('empleados')"><span>👤</span>Empleados</button>
+      <button data-page="reportes" onclick="showPage('reportes')"><span>📈</span>Reportes</button>
+    </div>
+    <div class="side-bottom"><button class="btn danger logout" onclick="logout()">🚪 Cerrar sesión</button></div>
+  </aside>
+  <main><div id="content"></div></main>
+</section>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const INITIAL = {"products": [{"id": 1, "codigo_barras": "ART001", "nombre": "Lápiz HB", "categoria_id": 8, "proveedor_id": null, "precio_compra": 2.0, "precio_venta": 4.0, "stock": 50.0, "stock_minimo": 10.0, "unidad": "unidad", "activo": 1, "imagen": null}, {"id": 2, "codigo_barras": "ART002", "nombre": "Lápiz 2B", "categoria_id": 8, "proveedor_id": null, "precio_compra": 2.5, "precio_venta": 5.0, "stock": 45.0, "stock_minimo": 10.0, "unidad": "unidad", "activo": 1, "imagen": null}, {"id": 3, "codigo_barras": "ART003", "nombre": "Caja de lápices de colores", "categoria_id": 17, "proveedor_id": null, "precio_compra": 25.0, "precio_venta": 40.0, "stock": 20.0, "stock_minimo": 5.0, "unidad": "caja", "activo": 1, "imagen": null}, {"id": 4, "codigo_barras": "ART004", "nombre": "Acuarelas 12 colores", "categoria_id": 3, "proveedor_id": null, "precio_compra": 28.0, "precio_venta": 45.0, "stock": 18.0, "stock_minimo": 5.0, "unidad": "caja", "activo": 1, "imagen": null}, {"id": 5, "codigo_barras": "ART005", "nombre": "Pintura acrílica roja", "categoria_id": 1, "proveedor_id": null, "precio_compra": 12.0, "precio_venta": 20.0, "stock": 25.0, "stock_minimo": 5.0, "unidad": "unidad", "activo": 1, "imagen": null}, {"id": 6, "codigo_barras": "ART006", "nombre": "Pintura acrílica azul", "categoria_id": 1, "proveedor_id": null, "precio_compra": 12.0, "precio_venta": 20.0, "stock": 25.0, "stock_minimo": 5.0, "unidad": "unidad", "activo": 1, "imagen": null}, {"id": 7, "codigo_barras": "ART007", "nombre": "Pintura acrílica amarilla", "categoria_id": 1, "proveedor_id": null, "precio_compra": 12.0, "precio_venta": 20.0, "stock": 22.0, "stock_minimo": 5.0, "unidad": "unidad", "activo": 1, "imagen": null}, {"id": 8, "codigo_barras": "ART008", "nombre": "Pincel fino #2", "categoria_id": 23, "proveedor_id": null, "precio_compra": 5.0, "precio_venta": 9.0, "stock": 40.0, "stock_minimo": 8.0, "unidad": "unidad", "activo": 1, "imagen": null}, {"id": 9, "codigo_barras": "ART009", "nombre": "Pincel mediano #6", "categoria_id": 23, "proveedor_id": null, "precio_compra": 7.0, "precio_venta": 12.0, "stock": 35.0, "stock_minimo": 8.0, "unidad": "unidad", "activo": 1, "imagen": null}, {"id": 10, "codigo_barras": "ART010", "nombre": "Pincel grueso #12", "categoria_id": 23, "proveedor_id": null, "precio_compra": 10.0, "precio_venta": 17.0, "stock": 20.0, "stock_minimo": 5.0, "unidad": "unidad", "activo": 1, "imagen": null}, {"id": 11, "codigo_barras": "ART011", "nombre": "Lienzo 30x40 cm", "categoria_id": 26, "proveedor_id": null, "precio_compra": 30.0, "precio_venta": 50.0, "stock": 15.0, "stock_minimo": 4.0, "unidad": "unidad", "activo": 1, "imagen": null}, {"id": 12, "codigo_barras": "ART012", "nombre": "Lienzo 40x60 cm", "categoria_id": 26, "proveedor_id": null, "precio_compra": 45.0, "precio_venta": 75.0, "stock": 10.0, "stock_minimo": 3.0, "unidad": "unidad", "activo": 1, "imagen": null}, {"id": 13, "codigo_barras": "ART013", "nombre": "Cuaderno de dibujo", "categoria_id": 31, "proveedor_id": null, "precio_compra": 15.0, "precio_venta": 25.0, "stock": 30.0, "stock_minimo": 5.0, "unidad": "unidad", "activo": 1, "imagen": null}, {"id": 14, "codigo_barras": "ART014", "nombre": "Papel para acuarela", "categoria_id": 28, "proveedor_id": null, "precio_compra": 20.0, "precio_venta": 35.0, "stock": 18.0, "stock_minimo": 5.0, "unidad": "paquete", "activo": 1, "imagen": null}, {"id": 15, "codigo_barras": "ART015", "nombre": "Cartulina blanca", "categoria_id": 29, "proveedor_id": null, "precio_compra": 2.0, "precio_venta": 4.0, "stock": 100.0, "stock_minimo": 20.0, "unidad": "unidad", "activo": 1, "imagen": null}, {"id": 16, "codigo_barras": "ART016", "nombre": "Marcadores permanentes", "categoria_id": 20, "proveedor_id": null, "precio_compra": 18.0, "precio_venta": 30.0, "stock": 25.0, "stock_minimo": 5.0, "unidad": "paquete", "activo": 1, "imagen": null}, {"id": 17, "codigo_barras": "ART017", "nombre": "Carboncillos artísticos", "categoria_id": 18, "proveedor_id": null, "precio_compra": 15.0, "precio_venta": 25.0, "stock": 20.0, "stock_minimo": 5.0, "unidad": "paquete", "activo": 1, "imagen": null}, {"id": 18, "codigo_barras": "ART018", "nombre": "Goma de borrar artística", "categoria_id": 33, "proveedor_id": null, "precio_compra": 2.0, "precio_venta": 4.0, "stock": 60.0, "stock_minimo": 10.0, "unidad": "unidad", "activo": 1, "imagen": null}, {"id": 19, "codigo_barras": "ART019", "nombre": "Arcilla para modelar", "categoria_id": 37, "proveedor_id": null, "precio_compra": 18.0, "precio_venta": 30.0, "stock": 15.0, "stock_minimo": 4.0, "unidad": "kg", "activo": 1, "imagen": null}, {"id": 20, "codigo_barras": "ART020", "nombre": "Paleta de pintura", "categoria_id": 25, "proveedor_id": null, "precio_compra": 10.0, "precio_venta": 18.0, "stock": 20.0, "stock_minimo": 5.0, "unidad": "unidad", "activo": 1, "imagen": null}], "categories": [{"id": 1, "nombre": "Pinturas acrílicas"}, {"id": 2, "nombre": "Pinturas al óleo"}, {"id": 3, "nombre": "Acuarelas"}, {"id": 4, "nombre": "Témperas"}, {"id": 5, "nombre": "Gouache"}, {"id": 6, "nombre": "Pintura para tela"}, {"id": 7, "nombre": "Pintura para vidrio"}, {"id": 8, "nombre": "Lápices de grafito"}, {"id": 17, "nombre": "Lápices de colores"}, {"id": 18, "nombre": "Carboncillos"}, {"id": 19, "nombre": "Pasteles"}, {"id": 20, "nombre": "Marcadores"}, {"id": 21, "nombre": "Rotuladores"}, {"id": 22, "nombre": "Tintas"}, {"id": 23, "nombre": "Pinceles"}, {"id": 24, "nombre": "Espátulas"}, {"id": 25, "nombre": "Paletas de pintura"}, {"id": 26, "nombre": "Lienzos"}, {"id": 27, "nombre": "Papel para dibujo"}, {"id": 28, "nombre": "Papel para acuarela"}, {"id": 29, "nombre": "Cartulina"}, {"id": 30, "nombre": "Papel de colores"}, {"id": 31, "nombre": "Cuadernos de dibujo"}, {"id": 32, "nombre": "Caballetes"}, {"id": 33, "nombre": "Borradores"}, {"id": 34, "nombre": "Sacapuntas"}, {"id": 35, "nombre": "Reglas y escuadras"}, {"id": 36, "nombre": "Compases"}, {"id": 37, "nombre": "Arcilla"}, {"id": 38, "nombre": "Material para escultura"}], "suppliers": [{"id": 1, "nombre": "Chepe Chepe", "contacto": "telefono ", "telefono": "34265674", "email": "chepepeche123@gmail.com", "direccion": "miraflores jeje", "activo": 1}], "clients": [], "employees": [{"id": 1, "nombre": "Administrador", "puesto": "Gerente", "telefono": "", "direccion": "", "fecha_ingreso": "2026-08-14", "salario_base": 0.0, "activo": 1}], "sales": [], "purchases": []};
+const KEY="artspace_web_data_v1";
+let db = JSON.parse(localStorage.getItem(KEY) || "null") || INITIAL;
+const money = n => "Q " + Number(n||0).toLocaleString("es-GT",{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc = s => String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
+const toast=m=>{const t=document.getElementById("toast");t.textContent=m;t.classList.remove("hidden");setTimeout(()=>t.classList.add("hidden"),2200)};
+function login(){const u=document.getElementById("loginUser").value.trim(),p=document.getElementById("loginPass").value;
+ if(u==="admin"&&p==="admin123"){sessionStorage.setItem("artspace_login","1");document.getElementById("login").style.display="none";document.getElementById("app").style.display="block";showPage("dashboard")}
+ else toast("Usuario o contraseña incorrectos.");}
+function logout(){sessionStorage.removeItem("artspace_login");document.getElementById("app").style.display="none";document.getElementById("login").style.display="grid";}
+function showPage(page){
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ const c=document.getElementById("content");
+ const pages={dashboard,ventas,inventario,compras,clientes,proveedores,empleados,reportes};
+ c.innerHTML=pages[page]();
+ if(page==="inventario") renderProducts();
+ if(page==="clientes") renderClients();
+ if(page==="proveedores") renderSuppliers();
+ if(page==="empleados") renderEmployees();
+ if(page==="ventas") renderSales();
+ if(page==="compras") renderPurchases();
+}
+function shell(title,sub,body){return `<div class="topbar"><div><h1>${title}</h1><div class="small">${sub}</div></div><div class="actions">${body?.actions||""}</div></div>${body?.html||""}`}
+function dashboard(){
+ const total=db.products.reduce((a,p)=>a+Number(p.stock||0),0);
+ const low=db.products.filter(p=>Number(p.stock)<=Number(p.stock_minimo)).length;
+ const value=db.products.reduce((a,p)=>a+Number(p.stock||0)*Number(p.precio_venta||0),0);
+ const sales=db.sales.reduce((a,s)=>a+Number(s.total||0),0);
+ return shell("Panel principal","Resumen de ARTSPACE — gestión de tienda de materiales artísticos",{
+ html:`<div class="grid">
+ <div class="card metric"><div class="icon">📦</div><div class="value">${db.products.length}</div><div class="label">Productos activos</div></div>
+ <div class="card metric"><div class="icon">📚</div><div class="value">${total.toFixed(0)}</div><div class="label">Unidades en inventario</div></div>
+ <div class="card metric"><div class="icon">⚠️</div><div class="value">${low}</div><div class="label">Stock bajo</div></div>
+ <div class="card metric"><div class="icon">💰</div><div class="value">${money(sales)}</div><div class="label">Ventas registradas</div></div></div>
+ <div class="two"><div class="panel"><div class="panel-head"><h2>Inventario reciente</h2><button class="btn secondary" onclick="showPage('inventario')">Ver inventario</button></div>
+ <div class="table-wrap"><table><thead><tr><th>Código</th><th>Producto</th><th>Stock</th><th>Precio</th></tr></thead><tbody>
+ ${db.products.slice(0,8).map(p=>`<tr><td>${esc(p.codigo_barras)}</td><td>${esc(p.nombre)}</td><td>${p.stock}</td><td>${money(p.precio_venta)}</td></tr>`).join("")}</tbody></table></div></div>
+ <div class="panel"><div class="panel-head"><h2>Resumen</h2></div><p class="small">Valor estimado del inventario</p><div style="font-size:28px;font-weight:800">${money(value)}</div>
+ <p class="small" style="margin-top:18px">Clientes: <b>${db.clients.length}</b> · Proveedores: <b>${db.suppliers.length}</b> · Empleados: <b>${db.employees.length}</b></p></div></div>`
+ });
+}
+function inventario(){
+ return shell("Inventario","Consulta y administra los productos disponibles",{
+ actions:`<button class="btn" onclick="openProductForm()">＋ Nuevo producto</button>`,
+ html:`<div class="panel"><div class="panel-head"><h2>Productos</h2><input class="search" id="productSearch" oninput="renderProducts()" placeholder="Buscar producto..."></div><div id="productTable"></div></div>`
+ });
+}
+function renderProducts(){
+ const q=(document.getElementById("productSearch")?.value||"").toLowerCase();
+ const arr=db.products.filter(p=>(p.nombre+" "+p.codigo_barras).toLowerCase().includes(q));
+ document.getElementById("productTable").innerHTML=`<div class="table-wrap"><table><thead><tr><th>Código</th><th>Producto</th><th>Categoría</th><th>Compra</th><th>Venta</th><th>Stock</th><th>Estado</th><th></th></tr></thead><tbody>
+ ${arr.map(p=>{const cat=db.categories.find(c=>c.id==p.categoria_id)?.nombre||"Sin categoría";const low=Number(p.stock)<=Number(p.stock_minimo);
+ return `<tr><td>${esc(p.codigo_barras)}</td><td>${esc(p.nombre)}</td><td>${esc(cat)}</td><td>${money(p.precio_compra)}</td><td>${money(p.precio_venta)}</td><td>${p.stock} ${esc(p.unidad)}</td><td><span class="badge ${low?"danger":""}">${low?"Stock bajo":"Disponible"}</span></td><td><button class="btn secondary" onclick="editProduct(${p.id})">Editar</button></td></tr>`}).join("")}</tbody></table></div>`;
+}
+function openProductForm(id=null){
+ const p=id?db.products.find(x=>x.id==id):{};
+ const cats=db.categories.map(c=>`<option value="${c.id}" ${p.categoria_id==c.id?"selected":""}>${esc(c.nombre)}</option>`).join("");
+ const box=document.createElement("div");box.className="panel";box.id="modalPanel";box.style.position="fixed";box.style.inset="50% auto auto 50%";box.style.transform="translate(-50%,-50%)";box.style.width="min(650px,92vw)";box.style.zIndex="10";box.style.boxShadow="0 20px 80px #000";
+ box.innerHTML=`<div class="panel-head"><h2>${id?"Editar":"Nuevo"} producto</h2><button class="btn secondary" onclick="this.closest('#modalPanel').remove()">✕</button></div>
+ <div class="formgrid"><div><label>Código</label><input id="pf_code" value="${esc(p.codigo_barras||"")}"></div><div><label>Nombre</label><input id="pf_name" value="${esc(p.nombre||"")}"></div>
+ <div><label>Categoría</label><select id="pf_cat">${cats}</select></div><div><label>Unidad</label><input id="pf_unit" value="${esc(p.unidad||"unidad")}"></div>
+ <div><label>Precio compra</label><input id="pf_buy" type="number" step=".01" value="${p.precio_compra??0}"></div><div><label>Precio venta</label><input id="pf_sell" type="number" step=".01" value="${p.precio_venta??0}"></div>
+ <div><label>Stock</label><input id="pf_stock" type="number" step=".01" value="${p.stock??0}"></div><div><label>Stock mínimo</label><input id="pf_min" type="number" step=".01" value="${p.stock_minimo??5}"></div></div>
+ <button class="btn full" onclick="saveProduct(${id||0})">Guardar producto</button>`;
+ document.body.appendChild(box);
+}
+function saveProduct(id){
+ const obj={id:id||Date.now(),codigo_barras:document.getElementById("pf_code").value,nombre:document.getElementById("pf_name").value,categoria_id:Number(document.getElementById("pf_cat").value),unidad:document.getElementById("pf_unit").value,precio_compra:Number(document.getElementById("pf_buy").value),precio_venta:Number(document.getElementById("pf_sell").value),stock:Number(document.getElementById("pf_stock").value),stock_minimo:Number(document.getElementById("pf_min").value),proveedor_id:null,activo:1,imagen:null};
+ if(!obj.nombre){toast("El nombre es obligatorio.");return}
+ const i=db.products.findIndex(p=>p.id==id); if(i>=0) db.products[i]=Object.assign(db.products[i],obj); else db.products.push(obj); save();document.getElementById("modalPanel").remove();showPage("inventario");toast("Producto guardado.");
+}
+function editProduct(id){openProductForm(id)}
+function ventas(){
+ return shell("Ventas","Registra ventas y consulta el historial",{
+ html:`<div class="two"><div class="panel"><div class="panel-head"><h2>Nueva venta</h2></div>
+ <div class="formgrid"><div class="wide"><label>Producto</label><select id="saleProduct">${db.products.map(p=>`<option value="${p.id}">${esc(p.nombre)} — ${money(p.precio_venta)}</option>`).join("")}</select></div>
+ <div><label>Cantidad</label><input id="saleQty" type="number" min="1" value="1"></div><div><label>Método de pago</label><select id="salePay"><option>Efectivo</option><option>Tarjeta</option><option>Transferencia</option></select></div></div>
+ <button class="btn full" onclick="registerSale()">Registrar venta</button></div><div class="panel"><div class="panel-head"><h2>Totales</h2></div><div class="value" style="font-size:27px;font-weight:800">${money(db.sales.reduce((a,s)=>a+Number(s.total||0),0))}</div><div class="small">Ventas acumuladas</div></div></div>
+ <div class="panel"><div class="panel-head"><h2>Historial de ventas</h2></div><div id="salesTable"></div></div>`
+ });
+}
+function renderSales(){document.getElementById("salesTable").innerHTML=`<div class="table-wrap"><table><thead><tr><th>ID</th><th>Fecha</th><th>Total</th><th>Pago</th><th>Estado</th></tr></thead><tbody>${db.sales.slice().reverse().map(s=>`<tr><td>#${s.id}</td><td>${esc(s.fecha)}</td><td>${money(s.total)}</td><td>${esc(s.metodo_pago)}</td><td><span class="badge">${esc(s.estado)}</span></td></tr>`).join("")||`<tr><td colspan="5" class="empty">Aún no hay ventas.</td></tr>`}</tbody></table></div>`}
+function registerSale(){
+ const p=db.products.find(x=>x.id==Number(document.getElementById("saleProduct").value)),q=Number(document.getElementById("saleQty").value);
+ if(!p||q<=0||q>Number(p.stock)){toast("Cantidad no disponible.");return}
+ const total=q*Number(p.precio_venta);p.stock-=q;
+ db.sales.push({id:Date.now(),fecha:new Date().toISOString().slice(0,10),cliente_id:null,usuario_id:1,subtotal:total,descuento:0,total,metodo_pago:document.getElementById("salePay").value,estado:"Completada"});
+ save();showPage("ventas");toast("Venta registrada correctamente.");
+}
+function compras(){return shell("Compras","Registra entradas de mercancía y consulta compras",{
+ html:`<div class="panel"><div class="panel-head"><h2>Nueva compra rápida</h2></div><div class="formgrid">
+ <div><label>Producto</label><select id="buyProduct">${db.products.map(p=>`<option value="${p.id}">${esc(p.nombre)}</option>`).join("")}</select></div>
+ <div><label>Cantidad</label><input id="buyQty" type="number" min="1" value="1"></div><div><label>Costo unitario</label><input id="buyCost" type="number" step=".01" value="0"></div>
+ <div><label>Número de factura</label><input id="buyInvoice" placeholder="Opcional"></div></div><button class="btn full" onclick="registerPurchase()">Registrar compra</button></div>
+ <div class="panel"><div class="panel-head"><h2>Historial</h2></div><div id="purchaseTable"></div></div>`
+});}
+function renderPurchases(){document.getElementById("purchaseTable").innerHTML=`<div class="table-wrap"><table><thead><tr><th>ID</th><th>Fecha</th><th>Factura</th><th>Total</th><th>Estado</th></tr></thead><tbody>${db.purchases.slice().reverse().map(x=>`<tr><td>#${x.id}</td><td>${esc(x.fecha)}</td><td>${esc(x.numero_factura||"—")}</td><td>${money(x.total)}</td><td><span class="badge">${esc(x.estado)}</span></td></tr>`).join("")||`<tr><td colspan="5" class="empty">Aún no hay compras.</td></tr>`}</tbody></table></div>`}
+function registerPurchase(){const p=db.products.find(x=>x.id==Number(document.getElementById("buyProduct").value)),q=Number(document.getElementById("buyQty").value),c=Number(document.getElementById("buyCost").value);if(!p||q<=0){toast("Datos inválidos.");return}p.stock+=q;db.purchases.push({id:Date.now(),fecha:new Date().toISOString().slice(0,10),proveedor_id:null,usuario_id:1,total:q*c,numero_factura:document.getElementById("buyInvoice").value,estado:"Recibida"});save();showPage("compras");toast("Compra registrada.");}
+function clients(){return shell("Clientes","Gestiona la información de tus clientes",{actions:`<button class="btn" onclick="newClient()">＋ Nuevo cliente</button>`,html:`<div class="panel"><div class="panel-head"><h2>Clientes</h2></div><div id="clientTable"></div></div>`})}
+function renderClients(){document.getElementById("clientTable").innerHTML=`<div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Teléfono</th><th>Email</th><th>Crédito actual</th></tr></thead><tbody>${db.clients.map(c=>`<tr><td>${esc(c.nombre)}</td><td>${esc(c.telefono)}</td><td>${esc(c.email)}</td><td>${money(c.credito_actual)}</td></tr>`).join("")||`<tr><td colspan="4" class="empty">No hay clientes registrados.</td></tr>`}</tbody></table></div>`}
+function newClient(){const n=prompt("Nombre del cliente:");if(!n)return;db.clients.push({id:Date.now(),nombre:n,telefono:prompt("Teléfono:")||"",email:prompt("Email:")||"",direccion:"",credito_limite:0,credito_actual:0,activo:1});save();showPage("clientes");toast("Cliente agregado.");}
+function suppliers(){return shell("Proveedores","Gestiona proveedores y contactos",{actions:`<button class="btn" onclick="newSupplier()">＋ Nuevo proveedor</button>`,html:`<div class="panel"><div class="panel-head"><h2>Proveedores</h2></div><div id="supplierTable"></div></div>`})}
+function renderSuppliers(){document.getElementById("supplierTable").innerHTML=`<div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Contacto</th><th>Teléfono</th><th>Email</th><th>Dirección</th></tr></thead><tbody>${db.suppliers.map(s=>`<tr><td>${esc(s.nombre)}</td><td>${esc(s.contacto)}</td><td>${esc(s.telefono)}</td><td>${esc(s.email)}</td><td>${esc(s.direccion)}</td></tr>`).join("")}</tbody></table></div>`}
+function newSupplier(){const n=prompt("Nombre del proveedor:");if(!n)return;db.suppliers.push({id:Date.now(),nombre:n,contacto:prompt("Contacto:")||"",telefono:prompt("Teléfono:")||"",email:prompt("Email:")||"",direccion:prompt("Dirección:")||"",activo:1});save();showPage("proveedores");toast("Proveedor agregado.");}
+function employees(){return shell("Empleados","Personal y datos básicos",{actions:`<button class="btn" onclick="newEmployee()">＋ Nuevo empleado</button>`,html:`<div class="panel"><div class="panel-head"><h2>Empleados</h2></div><div id="employeeTable"></div></div>`})}
+function renderEmployees(){document.getElementById("employeeTable").innerHTML=`<div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Puesto</th><th>Teléfono</th><th>Ingreso</th><th>Salario base</th></tr></thead><tbody>${db.employees.map(e=>`<tr><td>${esc(e.nombre)}</td><td>${esc(e.puesto)}</td><td>${esc(e.telefono)}</td><td>${esc(e.fecha_ingreso)}</td><td>${money(e.salario_base)}</td></tr>`).join("")}</tbody></table></div>`}
+function newEmployee(){const n=prompt("Nombre del empleado:");if(!n)return;db.employees.push({id:Date.now(),nombre:n,puesto:prompt("Puesto:")||"",telefono:prompt("Teléfono:")||"",direccion:"",fecha_ingreso:new Date().toISOString().slice(0,10),salario_base:Number(prompt("Salario base:")||0),activo:1});save();showPage("empleados");toast("Empleado agregado.");}
+function reportes(){
+ const inv=db.products.reduce((a,p)=>a+Number(p.stock||0)*Number(p.precio_venta||0),0), sales=db.sales.reduce((a,s)=>a+Number(s.total||0),0), buys=db.purchases.reduce((a,s)=>a+Number(s.total||0),0);
+ return shell("Reportes","Indicadores rápidos del sistema",{html:`<div class="grid"><div class="card metric"><div class="value">${money(sales)}</div><div class="label">Total de ventas</div></div><div class="card metric"><div class="value">${money(buys)}</div><div class="label">Total de compras</div></div><div class="card metric"><div class="value">${money(inv)}</div><div class="label">Valor del inventario</div></div><div class="card metric"><div class="value">${db.products.filter(p=>p.stock<=p.stock_minimo).length}</div><div class="label">Productos con stock bajo</div></div></div>
+ <div class="panel"><div class="panel-head"><h2>Exportar datos</h2></div><p class="small">Puedes descargar una copia JSON de los datos almacenados en este navegador.</p><button class="btn" onclick="downloadData()">⬇ Descargar respaldo JSON</button></div>`});
+}
+function downloadData(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"}));a.download="artspace_respaldo.json";a.click();URL.revokeObjectURL(a.href)}
+if(sessionStorage.getItem("artspace_login")==="1"){document.getElementById("login").style.display="none";document.getElementById("app").style.display="block";showPage("dashboard")}
+else{document.getElementById("login").style.display="grid"}
+</script>
+</body>
+</html>
